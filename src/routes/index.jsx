@@ -13,23 +13,20 @@ import Admission from '../pages/public/Admission';
 import CoCurricular from '../pages/public/CoCurricular';
 import Newsroom from '../pages/public/Newsroom';
 import Contact from '../pages/public/Contact';
-import Landing from '../pages/public/Landing';
 
 // Features - Auth
 import Login from '../pages/public/Login';
 import Register from '../pages/public/Register';
+import SchoolOnboarding from '../pages/public/SchoolOnboarding';
 
 // Features - App Modules
 import Dashboard from '../pages/private/Dashboard';
 
 // Academic Management Modules
-import ClassSection from '../pages/private/Academic-Management/ClassSection';
-import Syllabus from '../pages/private/Academic-Management/Syllabus';
-import ClassRoutine from '../pages/private/Academic-Management/ClassRoutine';
-import Homework from '../pages/private/Academic-Management/Homework';
-import StudyMaterial from '../pages/private/Academic-Management/StudyMaterial';
-import OnlineClass from '../pages/private/Academic-Management/OnlineClass';
-import CoCurricularAcademic from '../pages/private/Academic-Management/CoCurricular';
+import AcademicYear from '../pages/private/Academic-Management/AcademicYear';
+import Classes from '../pages/private/Academic-Management/Classes';
+import Sections from '../pages/private/Academic-Management/Sections';
+import Subjects from '../pages/private/Academic-Management/Subjects';
 
 // Module Dashboards
 import AcademicDashboard from '../pages/private/Academic-Management/Dashboard';
@@ -167,9 +164,10 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={<Navigate to="/public" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/school-onboarding" element={<SchoolOnboarding />} />
       
       {/* Public Portfolio Routing */}
       <Route path="/public" element={<PublicLayout />}>
@@ -194,13 +192,10 @@ const AppRoutes = () => {
                 <Route path="dashboard" element={<Dashboard />} />
         <Route path="academics">
           <Route index element={<AcademicDashboard />} />
-          <Route path="class-section" element={<ClassSection />} />
-          <Route path="syllabus" element={<Syllabus />} />
-          <Route path="class-routine" element={<ClassRoutine />} />
-          <Route path="homework" element={<Homework />} />
-          <Route path="study-material" element={<StudyMaterial />} />
-          <Route path="online-class" element={<OnlineClass />} />
-          <Route path="co-curricular" element={<CoCurricularAcademic />} />
+          <Route path="academic-years" element={<AcademicYear />} />
+          <Route path="classes" element={<Classes />} />
+          <Route path="sections" element={<Sections />} />
+          <Route path="subjects" element={<Subjects />} />
         </Route>
         <Route path="students">
           <Route index element={<StudentsDashboard />} />
@@ -354,8 +349,8 @@ const AppRoutes = () => {
         <Route index element={<Dashboard />} />
       </Route>
       
-      {/* Catch-all redirect to Landing */}
-      <Route path="*" element={<Landing />} />
+      {/* Catch-all redirect to Public Home */}
+      <Route path="*" element={<Navigate to="/public" replace />} />
     </Routes>
   );
 };
