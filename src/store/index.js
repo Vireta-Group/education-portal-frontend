@@ -10,6 +10,7 @@ import teacherReducer from './slices/teacher-management/teacherSlice';
 import teacherAssignmentReducer from './slices/teacher-management/teacherAssignmentSlice';
 import teacherCredentialReducer from './slices/teacher-management/teacherCredentialSlice';
 import teacherAttendanceReducer from './slices/teacher-management/teacherAttendanceSlice';
+import teacherLeaveReducer from './slices/teacher-management/teacherLeaveSlice';
 
 export const store = configureStore({
   reducer: {
@@ -24,6 +25,7 @@ export const store = configureStore({
     teacherAssignment: teacherAssignmentReducer,
     teacherCredential: teacherCredentialReducer,
     teacherAttendance: teacherAttendanceReducer,
+    teacherLeave: teacherLeaveReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
